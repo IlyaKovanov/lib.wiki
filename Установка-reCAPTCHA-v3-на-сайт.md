@@ -1,3 +1,4 @@
+`
 <?php
 /**
  * A ReCaptchaResponse is returned from checkAnswer().
@@ -145,3 +146,4 @@ class ProjectReCaptcha extends ReCaptcha
 }
 
 ?>
+`
