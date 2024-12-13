@@ -8,6 +8,7 @@ https://github.com/digitalBush/jquery.maskedinput<br>
 $('.mask-phone').mask('+7 (999) 999-99-99');
 ```
 ## Курс доллара ЦБ API
+https://cbr.ru/development/SXML/
 ```php
 public function getKurs(){
    $date = date('d/m/Y');
