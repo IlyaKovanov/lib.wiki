@@ -1,6 +1,5 @@
 ## component.php
 ```php
-<?php
 CModule::IncludeModule("iblock");
 // $arrData = \Tables\CatalogTable::getList()->fetchAll();
 $arSelect = Array("ID", "NAME", "PREVIEW_TEXT");
@@ -25,7 +24,7 @@ $this->IncludeComponentTemplate();
 ```
 
 ## template.php
-``php
+```php
 Bitrix\Main\UI\Extension::load("ui.vue");
 define('VUEJS_DEBUG', true);
 
