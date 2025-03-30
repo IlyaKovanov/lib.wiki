@@ -21,7 +21,7 @@ class WebecsIBlock {
             $resObject = $entityDataClass::getList(['select' => $arSelect, 'filter' => $FILTER, 'limit' => $LIMIT, 'count_total' => 1]);
             return $resObject;
         } else {
-            return "проверьте поле символьный код API в настройках инфоблока";
+            return "Заполните поле символьный код API в настройках инфоблока";
         }   
     }
     
