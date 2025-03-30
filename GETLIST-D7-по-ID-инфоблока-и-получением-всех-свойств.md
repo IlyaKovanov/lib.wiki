@@ -2,7 +2,7 @@
 <?
 namespace Webeks\Core;
 
-class WebecsIBlock {
+class WebeksIBlock {
 
     //GETLIST D7 по ID инфоблока и получением всех свойств
     static function d7IblockGetList($IBLOCK_ID, $LIMIT, $FILTER){
