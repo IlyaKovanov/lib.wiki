@@ -7,7 +7,7 @@ class WebeksIBlock {
     //GETLIST D7 по ID инфоблока и получением всех свойств
     static function d7IblockGetList($IBLOCK_ID, $LIMIT, $FILTER = []){
         \Bitrix\Main\Loader::includeModule('iblock');
-        $rsProperty = CIBlockProperty::GetList('', ['IBLOCK_ID' => $IBLOCK_ID]);
+        $rsProperty = \CIBlockProperty::GetList('', ['IBLOCK_ID' => $IBLOCK_ID]);
         while($element = $rsProperty->Fetch())
         {
             $arFields[$element["CODE"].'_'] = $element["CODE"];
