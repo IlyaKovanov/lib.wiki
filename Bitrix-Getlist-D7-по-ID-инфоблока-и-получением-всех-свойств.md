@@ -6,6 +6,7 @@ class WebeksIBlock {
 
     //GETLIST D7 по ID инфоблока и получением всех свойств
     static function d7IblockGetList($IBLOCK_ID, $LIMIT, $FILTER = []){
+        $arFields = [];
         //собираем массив ключей свойств инфоблока и альясов для них
         \Bitrix\Main\Loader::includeModule('iblock');
         $rsProperty = \CIBlockProperty::GetList('', ['IBLOCK_ID' => $IBLOCK_ID]);
@@ -21,7 +22,7 @@ class WebeksIBlock {
         try {	
             $resObject = $entityDataClass::getList(['select' => $arSelect, 'filter' => $FILTER, 'limit' => $LIMIT, 'count_total' => 1]);
             return $resObject;
-        } catch (Exception $e) {
+        } catch (Error $e) {
 	    echo $e->getMessage();
         }
     }
