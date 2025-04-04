@@ -1,4 +1,5 @@
 ## на инфоблоке
+статья здесь https://prominado.ru/blog/gridy-i-filtry-v-bitrix/
 ```php
 <?require($_SERVER['DOCUMENT_ROOT'].'/bitrix/header.php');
 use \Bitrix\Iblock\PropertyEnumerationTable;
@@ -257,3 +258,26 @@ $APPLICATION->IncludeComponent('bitrix:main.ui.grid', '', [
 ?>
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>
 ```
+## Фильтрация любых данных
+Для того, чтобы это заработало, необходимо «подписаться» на событие применения фильтра:
+```js
+<script type="text/javascript">
+BX.addCustomEvent('BX.Main.Filter:apply', BX.delegate(function (command, params) { 
+    var workarea = $('#' + command); // в command будет храниться GRID_ID из фильтра 
+
+    $.post(window.location.href, function(data){ 
+        workarea.html($(data).find('#' + command).html()); 
+    }) 
+}));
+</script>
+```
+Чтобы обновить грид без перезагрузки страницы, воспользуйтесь методом:
+```js
+<script type="text/javascript">
+var reloadParams = { apply_filter: 'Y', clear_nav: 'Y' };
+var gridObject = BX.Main.gridManager.getById('report_list'); // Идентификатор грида
+
+if (gridObject.hasOwnProperty('instance')){
+  gridObject.instance.reloadTable('POST', reloadParams);
+}
+</script>
