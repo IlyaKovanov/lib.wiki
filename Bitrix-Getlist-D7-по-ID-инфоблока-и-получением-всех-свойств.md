@@ -30,6 +30,6 @@ class WebeksIBlock {
 пример использования
 ```php
 use Webeks\Core\WebeksIBlock;
-
-$res = d7IblockGetList(5, 1, ["ID" => "5"])->fetchAll();
+//выводим массив полей одного элемента с ID = 5 из инфоблока IBLOCK_ID = 3 
+$res = d7IblockGetList(3, 1, ["ID" => "5"])->fetchAll();
 ```
