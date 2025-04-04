@@ -31,5 +31,6 @@ class WebeksIBlock {
 ```php
 use Webeks\Core\WebeksIBlock;
 //выводим массив полей одного элемента с ID = 5 из инфоблока IBLOCK_ID = 3 
+//если нужно выводить поля PREVIEW_PICTURE и прочие, нужно добавить их в массив $fields
 $res = d7IblockGetList(3, 1, ["ID" => "5"])->fetchAll();
 ```
