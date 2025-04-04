@@ -281,3 +281,75 @@ if (gridObject.hasOwnProperty('instance')){
   gridObject.instance.reloadTable('POST', reloadParams);
 }
 </script>
+```
+## создание столбцов из полей инфоблока
+```php
+$res = d7IblockGetList(4, 100)->fetchAll();
+$columns = [];
+foreach($res[0] as $key=>$value){
+	$columns[] = [
+		'id' => $key,
+		'name' => $key,
+		'sort' => $key,
+		'default' => true
+	];
+	
+}
+
+// $res = \CIBlockElement::GetList($sort['sort'], $filterData, false, $nav_params,
+// 	["ID", "IBLOCK_ID", "NAME", "CODE", "PROPERTY_*"]
+// );
+
+// $nav->setRecordCount($res->selectedRowsCount());
+foreach($res as $row){
+	foreach($row as $key=>$value){
+		$data[$key] = $value;
+	}
+	$list[] = [
+		'data' => $data,
+		'actions' => [
+			[
+				'text'    => 'Просмотр',
+				'default' => true,
+				'onclick' => 'document.location.href="?op=view&id='.$row['ID'].'"'
+			], [
+				'text'    => 'Удалить',
+				'default' => true,
+				'onclick' => 'if(confirm("Точно?")){document.location.href="?op=delete&id='.$row['ID'].'"}'
+			]
+		]
+	];
+}
+
+
+$APPLICATION->IncludeComponent('bitrix:main.ui.grid', '', [
+	'GRID_ID' => $list_id,
+	'COLUMNS' => $columns,
+	'ROWS' => $list,
+	'SHOW_ROW_CHECKBOXES' => false,
+	'NAV_OBJECT' => $nav,
+	'AJAX_MODE' => 'Y',
+	'AJAX_ID' => \CAjax::getComponentID('bitrix:main.ui.grid', '.default', ''),
+	'PAGE_SIZES' =>  [
+		// ['NAME' => '20', 'VALUE' => '20'],
+		// ['NAME' => '50', 'VALUE' => '50'],
+		// ['NAME' => '100', 'VALUE' => '100']
+	],
+	'AJAX_OPTION_JUMP'          => 'N',
+	'SHOW_CHECK_ALL_CHECKBOXES' => false,
+	'SHOW_ROW_ACTIONS_MENU'     => true,
+	'SHOW_GRID_SETTINGS_MENU'   => true,
+	'SHOW_NAVIGATION_PANEL'     => true,
+	'SHOW_PAGINATION'           => true,
+	'SHOW_SELECTED_COUNTER'     => true,
+	'SHOW_TOTAL_COUNTER'        => true,
+	'SHOW_PAGESIZE'             => true,
+	'SHOW_ACTION_PANEL'         => true,
+	'ALLOW_COLUMNS_SORT'        => true,
+	'ALLOW_COLUMNS_RESIZE'      => true,
+	'ALLOW_HORIZONTAL_SCROLL'   => true,
+	'ALLOW_SORT'                => true,
+	'ALLOW_PIN_HEADER'          => true,
+	'AJAX_OPTION_HISTORY'       => 'N'
+]);
+``` 
