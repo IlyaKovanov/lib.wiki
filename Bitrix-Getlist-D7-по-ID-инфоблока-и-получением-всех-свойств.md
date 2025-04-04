@@ -27,3 +27,9 @@ class WebeksIBlock {
     
 }
 ```
+пример использования
+```php
+use Webeks\Core\WebeksIBlock;
+
+$res = d7IblockGetList(5, 1, ["ID" => "5"])->fetchAll();
+```
