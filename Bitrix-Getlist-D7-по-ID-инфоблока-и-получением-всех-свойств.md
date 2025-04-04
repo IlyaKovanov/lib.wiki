@@ -18,12 +18,12 @@ class WebeksIBlock {
         $arSelect = array_merge($fields, $arFields);
         
         $entityDataClass = \Bitrix\Iblock\Iblock::wakeUp($IBLOCK_ID)->getEntityDataClass();
-        if($entityDataClass){
+        try {	
             $resObject = $entityDataClass::getList(['select' => $arSelect, 'filter' => $FILTER, 'limit' => $LIMIT, 'count_total' => 1]);
             return $resObject;
-        } else {
-            return "Заполните поле символьный код API в настройках инфоблока";
-        }   
+        } catch (Exception $e) {
+	    echo $e->getMessage();
+        }
     }
     
 }
