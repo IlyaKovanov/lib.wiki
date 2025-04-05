@@ -17,7 +17,7 @@ $bookingTable = ElementBookingTable::getList([
             'KLIENT', // Имя связи
             ElementKlientsTable::class, // Класс таблицы, с которой мы связываемся
             [
-                '=this.KLIENT_ID_ID' => 'ref.ID', // Условие связывания
+                '=this.KLIENT_ID_VALUE' => 'ref.ID', // Условие связывания
             ],
             [
                 'join_type' => 'LEFT' // Тип соединения (LEFT JOIN)
