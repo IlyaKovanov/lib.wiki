@@ -1,6 +1,7 @@
 ```php
 <?
 namespace Webeks\Core;
+use \Bitrix\Main\Entity\ReferenceField;
 
 class WebeksIBlock {
 
