@@ -6,7 +6,7 @@ use \Bitrix\Main\Entity\ReferenceField;
 class WebeksIBlock {
 
     //GETLIST D7 по ID инфоблока и получением всех свойств
-    static function d7IblockGetList($IBLOCK_ID, $LIMIT, $FILTER = [], $RUNTIME = []){
+    static function d7IblockGetList($IBLOCK_ID, $LIMIT, $FILTER = []){
         $arFields = [];
         //собираем массив ключей свойств инфоблока и альясов для них
         \Bitrix\Main\Loader::includeModule('iblock');
@@ -21,7 +21,7 @@ class WebeksIBlock {
         
         $entityDataClass = \Bitrix\Iblock\Iblock::wakeUp($IBLOCK_ID)->getEntityDataClass();
         try {	
-            $resObject = $entityDataClass::getList(['select' => $arSelect, 'filter' => $FILTER, 'runtime' => $RUNTIME,'limit' => $LIMIT, 'count_total' => 1]);
+            $resObject = $entityDataClass::getList(['select' => $arSelect, 'filter' => $FILTER, 'limit' => $LIMIT, 'count_total' => 1]);
             return $resObject;
         } catch (Error $e) {
 	    echo $e->getMessage();
