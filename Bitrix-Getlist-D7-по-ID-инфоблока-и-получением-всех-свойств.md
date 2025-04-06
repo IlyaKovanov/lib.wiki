@@ -6,22 +6,24 @@ use \Bitrix\Main\Entity\ReferenceField;
 class WebeksIBlock {
 
     //GETLIST D7 по ID инфоблока и получением всех свойств
-    static function d7IblockGetList($IBLOCK_ID, $LIMIT, $FILTER = []){
-        $arFields = [];
-        //собираем массив ключей свойств инфоблока и альясов для них
-        \Bitrix\Main\Loader::includeModule('iblock');
-        $rsProperty = \CIBlockProperty::GetList('', ['IBLOCK_ID' => $IBLOCK_ID]);
-        while($element = $rsProperty->Fetch())
-        {
+    static function d7IblockGetList($IBLOCK_ID, $LIMIT, $FILTER = [], SORT = [], $SELECT = [], $RUNTIME = []){
+        if(!$SELECT){
+          $arFields = [];
+          //собираем массив ключей из свойств инфоблока и альясов для них
+          \Bitrix\Main\Loader::includeModule('iblock');
+          $rsProperty = \CIBlockProperty::GetList('', ['IBLOCK_ID' => $IBLOCK_ID]);
+          while($element = $rsProperty->Fetch())
+          {
             $arFields[$element["CODE"].'_'] = $element["CODE"];
-        }
+          }
 
-        $fields = ['ID', 'NAME'];
-        $arSelect = array_merge($fields, $arFields);
+          $fields = ['ID', 'NAME'];
+          $SELECT = array_merge($fields, $arFields);
+       }
         
         $entityDataClass = \Bitrix\Iblock\Iblock::wakeUp($IBLOCK_ID)->getEntityDataClass();
         try {	
-            $resObject = $entityDataClass::getList(['select' => $arSelect, 'filter' => $FILTER, 'limit' => $LIMIT, 'count_total' => 1]);
+            $resObject = $entityDataClass::getList(['order' => $ORDER, 'select' => $SELECT, 'filter' => $FILTER, 'runtime' => $RUNTIME, 'limit' => $LIMIT, 'count_total' => 1]);
             return $resObject;
         } catch (Error $e) {
 	    echo $e->getMessage();
