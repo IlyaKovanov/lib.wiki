@@ -74,3 +74,22 @@ use Webeks\Core\WebeksIBlock;
 //если нужно выводить поля PREVIEW_PICTURE и прочие, нужно добавить их в массив $fields
 $res = d7IblockGetList(3, 1, ["ID" => "5"], false)->fetchAll();
 ```
+## Группировка по пользовательскому полю
+```php
+\Bitrix\Main\Loader::includeModule('iblock');
+use \Bitrix\Main\Entity\ReferenceField;
+$groupTable = Bitrix\Iblock\Elements\ElementBookingTable::getList([
+    'select' => [
+		'EXCURSION_ID.VALUE',
+		new \Bitrix\Main\Entity\ExpressionField(
+				'ADULT_SUM',
+				"SUM(%s)",
+				['ADULT.VALUE']
+			)
+		],
+	'group' => ['EXCURSION_ID.VALUE'],
+	'filter' => ['>DATE.VALUE' => '2025-02-01', '<DATE.VALUE' => '2025-02-31'],
+])->fetchAll();
+
+print_r($groupTable);
+```
