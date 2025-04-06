@@ -32,7 +32,7 @@ $bookingTable = ElementBookingTable::getList([
 $result = $bookingTable->fetchAll();
 print_r($result);
 ```
-## заголовок 
+## Getlist D7 по ID инфоблока и получением всех свойств
 ```php
 <?
 namespace Webeks\Core;
