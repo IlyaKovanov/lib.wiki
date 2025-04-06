@@ -39,3 +39,23 @@ $items = [
         <span class="ui-btn-primary ui-btn" id="update_filter">Найти</span>
     </div>
 ```
+```js
+<script>
+    BX.ready(function() {
+        var filter = BX('filter'),
+            submit = BX('update_filter');
+
+        BX.bind(submit, 'click', function() {
+            var fields = BX.findChildren(filter, {
+                attribute: 'data-name',
+                className: 'main-ui-control'
+            }, true);
+
+            fields.forEach(function(element){
+                console.log(element.getAttribute('data-name'));
+                console.log(JSON.parse(element.getAttribute('data-value')));
+            });
+        })
+    })
+</script>
+```
