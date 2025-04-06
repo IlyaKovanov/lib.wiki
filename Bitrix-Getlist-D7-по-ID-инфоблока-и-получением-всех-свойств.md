@@ -6,7 +6,7 @@ use \Bitrix\Main\Entity\ReferenceField;
 class WebeksIBlock {
 
     //GETLIST D7 по ID инфоблока и получением всех свойств
-    static function d7IblockGetList($IBLOCK_ID, $LIMIT, $FILTER = [], SORT = [], $SELECT = [], $RUNTIME = []){
+    static function d7IblockGetList($IBLOCK_ID, $LIMIT, $FILTER = [], $SORT = [], $SELECT = [], $RUNTIME = []){
         if(!$SELECT){
           $arFields = [];
           //собираем массив ключей из свойств инфоблока и альясов для них
