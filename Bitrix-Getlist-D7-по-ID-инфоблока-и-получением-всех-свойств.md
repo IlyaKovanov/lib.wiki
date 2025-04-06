@@ -10,7 +10,7 @@ class WebeksIBlock {
        \Bitrix\Main\Loader::includeModule('iblock');
         if(!$SELECT){
           $arFields = [];
-          //собираем массив ключей из свойств инфоблока и альясов для них
+          //собираем массив ключей из свойств инфоблока и пишем альясы для них
           $rsProperty = \CIBlockProperty::GetList('', ['IBLOCK_ID' => $IBLOCK_ID]);
           while($element = $rsProperty->Fetch())
           {
