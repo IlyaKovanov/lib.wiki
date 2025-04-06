@@ -1,3 +1,4 @@
+## JOIN вытаскиваем имя клиента из поля привязка к элементам инфоблока
 ```php
 \Bitrix\Main\Loader::includeModule('iblock');
 
