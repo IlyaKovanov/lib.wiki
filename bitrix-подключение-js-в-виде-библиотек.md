@@ -1,4 +1,4 @@
-##в header.php
+## в header.php
 ```php
 $arJsConfig = array( 
 	'custom_main' => array( 
@@ -11,7 +11,7 @@ foreach ($arJsConfig as $ext => $arExt) {
 	\CJSCore::RegisterExt($ext, $arExt); 
 }
 ```
-##в компоненте
+## в компоненте
 ```php
 CUtil::InitJSCore(array('custom_main'));
 ```
