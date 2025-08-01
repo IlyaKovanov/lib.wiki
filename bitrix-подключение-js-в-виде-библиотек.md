@@ -12,4 +12,6 @@ foreach ($arJsConfig as $ext => $arExt) {
 }
 ```
 ##в компоненте
+```php
 CUtil::InitJSCore(array('custom_main'));
+```
