@@ -147,3 +147,34 @@ class ProjectReCaptcha extends ReCaptcha
 
 ?>
 ```
+## простой вариант<br>
+<script src="https://www.google.com/recaptcha/api.js?render=reCAPTCHA_site_key"></script>
+```php
+if(isset($_POST['recaptcha_response'])){
+
+// Создаем POST запрос
+$recaptcha_url = 'https://www.google.com/recaptcha/api/siteverify';
+$recaptcha_secret = '6LcqqW8pAAAAAIOJK-UlE0fZOJEjH2pl_5Q1qEVC';
+$recaptcha_response = $_POST['recaptcha_response'];
+
+// Отправляем POST запрос и декодируем результаты ответа
+$recaptcha = file_get_contents($recaptcha_url . '?secret=' . $recaptcha_secret . '&response=' . $recaptcha_response);
+$recaptcha = json_decode($recaptcha);
+
+// Принимаем меры в зависимости от полученного результата
+if ($recaptcha->score >= 0.5) {
+
+    
+} else {
+    echo "Не пройдена проверка recaptcha";
+}
+
+}
+```
+```js
+ grecaptcha.ready(function () {
+      myCaptcha = grecaptcha.execute('6LcqqW8pAAAAAGUxhbTu8CKU3u_v9XgJ-zsj06yI', { action: 'submit' }).then(function (token) {
+          $('input[name="recaptcha_response"]').val(token);
+      });
+    });
+```
