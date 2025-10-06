@@ -93,3 +93,40 @@ $groupTable = Bitrix\Iblock\Elements\ElementBookingTable::getList([
 
 print_r($groupTable);
 ```
+## Использование агрегатных функций 
+```php
+\Bitrix\Main\Loader::includeModule("catalog");
+use Bitrix\Iblock\Elements\ElementBrandsTable; // Если используете D7 ORM
+use Bitrix\Iblock\ElementTable;
+use Bitrix\Main\Entity;
+
+$propertyId = 780; // Замените на реальный ID свойства CHISLO
+
+$result = ElementTable::getList([
+    'select' => [
+        'TOTAL_SUM' => new \Bitrix\Main\Entity\ExpressionField(
+            'TOTAL_SUM',
+            'SUM(%s)',
+            ['PROPERTY_CHISLO.VALUE_NUM']
+        )
+    ],
+    'filter' => [
+        '=IBLOCK_ID' => 7,
+        '=PROPERTY_CHISLO.IBLOCK_PROPERTY_ID' => $propertyId
+    ],
+    'runtime' => [
+        new \Bitrix\Main\Entity\ReferenceField(
+            'PROPERTY_CHISLO',
+            'Bitrix\Iblock\ElementPropertyTable',
+            [
+                '=this.ID' => 'ref.IBLOCK_ELEMENT_ID',
+            ]
+        )
+    ]
+]);
+
+if ($row = $result->fetch()) {
+    $sum = $row['TOTAL_SUM'];
+    echo "Сумма всех значений свойства: " . ($sum ?: 0);
+}
+```
