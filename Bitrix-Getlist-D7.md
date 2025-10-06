@@ -98,28 +98,31 @@ print_r($groupTable);
 Bitrix\Main\Loader::includeModule("catalog");
 use Bitrix\Iblock\Elements\ElementBrandsTable; // Если используете D7 ORM
 
-
-
-$propertyId = 780; // Замените на реальный ID свойства CHISLO
-
 $result = ElementBrandsTable::getList([
     'select' => [
         'TOTAL_SUM' => new \Bitrix\Main\Entity\ExpressionField(
             'TOTAL_SUM',
             'SUM(%s)',
-            ['PROPERTY_CHISLO.VALUE_NUM']
+            ['PROPERTY.VALUE_NUM']
         )
     ],
     'filter' => [
         '=IBLOCK_ID' => 7,
-        '=PROPERTY_CHISLO.IBLOCK_PROPERTY_ID' => $propertyId
+        '=PROPERTY_PROPERTY.CODE' => 'CHISLO'
     ],
     'runtime' => [
         new \Bitrix\Main\Entity\ReferenceField(
-            'PROPERTY_CHISLO',
+            'PROPERTY',
             'Bitrix\Iblock\ElementPropertyTable',
             [
                 '=this.ID' => 'ref.IBLOCK_ELEMENT_ID',
+            ]
+        ),
+        new \Bitrix\Main\Entity\ReferenceField(
+            'PROPERTY_PROPERTY',
+            'Bitrix\Iblock\PropertyTable',
+            [
+                '=this.PROPERTY.IBLOCK_PROPERTY_ID' => 'ref.ID',
             ]
         )
     ]
@@ -127,6 +130,6 @@ $result = ElementBrandsTable::getList([
 
 if ($row = $result->fetch()) {
     $sum = $row['TOTAL_SUM'];
-    echo "Сумма всех значений свойства: " . ($sum ?: 0);
+    echo "Сумма всех значений свойства CHISLO: " . ($sum ?: 0);
 }
 ```
