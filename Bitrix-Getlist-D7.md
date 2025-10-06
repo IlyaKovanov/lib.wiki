@@ -95,14 +95,14 @@ print_r($groupTable);
 ```
 ## Использование агрегатных функций 
 ```php
-\Bitrix\Main\Loader::includeModule("catalog");
+Bitrix\Main\Loader::includeModule("catalog");
 use Bitrix\Iblock\Elements\ElementBrandsTable; // Если используете D7 ORM
-use Bitrix\Iblock\ElementTable;
-use Bitrix\Main\Entity;
+
+
 
 $propertyId = 780; // Замените на реальный ID свойства CHISLO
 
-$result = ElementTable::getList([
+$result = ElementBrandsTable::getList([
     'select' => [
         'TOTAL_SUM' => new \Bitrix\Main\Entity\ExpressionField(
             'TOTAL_SUM',
