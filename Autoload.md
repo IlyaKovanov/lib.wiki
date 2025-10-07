@@ -9,7 +9,7 @@
   }
 }
 ```
-### Bitrix
+### Bitrix в init.php 
 ```php
 
 $namespace = "CatalogImport";
