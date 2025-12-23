@@ -118,3 +118,17 @@ Eruda включится только при переходе по вашсай�
     }
   })();
 ```
+
+Альтернатива — vConsole (от Tencent):
+
+```js
+<script src="https://unpkg.com/vconsole/dist/vconsole.min.js"></script>
+<script>
+  new VConsole({
+    theme: 'light', // или 'dark'
+    onReady: function() {
+      console.log('vConsole готов!');
+    }
+  });
+</script>
+```
