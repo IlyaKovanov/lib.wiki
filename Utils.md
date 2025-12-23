@@ -98,3 +98,23 @@ core.*
 # храним robots.txt 
 !/robots.txt
 ```
+
+## инструменты разработчика для мобильного
+
+Eruda включится только при переходе по вашсайт.com?debug
+```js
+// Включаем Eruda только при наличии параметра в URL
+  (function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const debugMode = urlParams.has('debug') || localStorage.getItem('eruda') === 'true';
+    
+    if (debugMode) {
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/eruda';
+      script.onload = function() {
+        eruda.init();
+      };
+      document.head.appendChild(script);
+    }
+  })();
+```
