@@ -18,6 +18,7 @@ npm --version
 mysql --version
 
 composer create-project laravel/laravel my-project
+# composer global require laravel/installer (laravel 12)
 cd my-project
 ```
 
