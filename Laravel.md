@@ -20,3 +20,8 @@ mysql --version
 composer create-project laravel/laravel my-project
 cd my-project
 ```
+
+## Migrate
+```bash
+php artisan migrate
+```
