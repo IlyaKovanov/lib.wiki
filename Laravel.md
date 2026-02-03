@@ -26,3 +26,12 @@ cd my-project
 ```bash
 php artisan migrate
 ```
+
+## Create controller
+```bash
+php artisan make:BlogController
+```
+## Create migration with model
+```bash
+php artisan make:model Post -m
+```
