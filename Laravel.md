@@ -1,3 +1,7 @@
+## Documentation
+[laravel 12](https://laravel.com/docs/12.x)
+
+
 ## Create project
 ```bash
 # PHP (версия 8.1 или выше)
