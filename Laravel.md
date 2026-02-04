@@ -70,3 +70,9 @@ $post->update([
 ]);
 
 ```
+
+## Delete
+```php
+$post = Post::find(1);
+$post->delete();
+```
