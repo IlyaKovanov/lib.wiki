@@ -75,4 +75,8 @@ $post->update([
 ```php
 $post = Post::find(1);
 $post->delete();
+
+# soft delete
+# добавить трэйт в модель use SoftDeletes
+# добавить в миграцию $table->softDeletes
 ```
