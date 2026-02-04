@@ -34,6 +34,9 @@ $comment = Post::find(1)->comments()
     ->where('title', 'foo')
     ->first();
 
+# искать в корзине
+$post = Post::withTrashed()->find(1);
+
 # вывести все записи
 $posts = Post::all();
 
