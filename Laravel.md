@@ -117,10 +117,17 @@ $post = Post::updateOrCreate(
 ```
 php artisan make:migration add_column_description_to_posts_table
 php artisan make:migration delete_column_description_to_posts_table
+php artisan make:migration edit_column_description_to_posts_table
+php artisan make:migration delete_table_from_db
 
 # в файле миграции метод up 
 $table->text('description')->nullable()->after('content');
+$table->string('content')->change(); 
+$table->renameColumn('content', 'post_content');
 
 # в файле миграции метод down
 $table->dropColumn('description');
+
+# удаление таблицы
+Schema::dropIfExists('posts');
 ```
