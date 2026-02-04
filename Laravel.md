@@ -82,4 +82,5 @@ $post->delete();
 # soft delete
 # добавить трэйт в модель use SoftDeletes
 # добавить в миграцию $table->softDeletes
+# восстановление $post->restore();
 ```
