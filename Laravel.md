@@ -31,7 +31,27 @@ php artisan migrate
 ```bash
 php artisan make:BlogController
 ```
-## Create migration with model
+## Create model with migration
 ```bash
 php artisan make:model Post -m
+```
+
+## Read/Retrieve
+```php
+# найти запись по id
+$posts = Post::find(1);
+$phone = User::find(1)->phone;
+$comment = Post::find(1)->comments()
+    ->where('title', 'foo')
+    ->first();
+
+# вывести все записи
+$posts = Post::all();
+
+# выборка по условию
+$posts = Post::where('is_published', 1)->get();
+foreach ($posts as $post) {
+    echo $post->title;
+}
+$posts = Post::with('comments')->get();
 ```
