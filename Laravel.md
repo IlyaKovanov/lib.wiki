@@ -116,6 +116,7 @@ $post = Post::updateOrCreate(
 ## Migration add column
 ```
 php artisan make:migration add_column_description_to_posts_table
+php artisan make:migration delete_column_description_to_posts_table
 
 # в файле миграции метод up 
 $table->text('description')->nullable()->after('content');
