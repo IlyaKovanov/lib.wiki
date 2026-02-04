@@ -12,7 +12,10 @@ composer create-project laravel/laravel my-project
 ```bash
 php artisan migrate
 ```
-
+## Rollback
+```bash
+php artisan migrate:rollback
+```
 ## Create controller
 ```bash
 php artisan make:BlogController
