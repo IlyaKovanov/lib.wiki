@@ -98,3 +98,17 @@ $post = Post::firstOrCreate(
   ]
 );
 ```
+
+## updateOrCreate
+```php
+$post = Post::updateOrCreate(
+  [
+    'title' => 'text title'
+  ],
+  [
+    'title' => 'text title',
+    'content' => 'text content',
+    ...
+  ]
+);
+```
