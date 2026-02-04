@@ -88,13 +88,13 @@ $post->delete();
 ## firstOrCreate
 ```php
 $post = Post::firstOrCreate(
-[
-'title' => 'text title'
-],
-[
-'title' => 'text title',
-'content' => 'text content',
-...
-]
+  [
+    'title' => 'text title'
+  ],
+  [
+    'title' => 'text title',
+    'content' => 'text content',
+    ...
+  ]
 );
 ```
