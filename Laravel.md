@@ -84,3 +84,17 @@ $post->delete();
 # добавить в миграцию $table->softDeletes
 # восстановление $post->restore();
 ```
+
+## firstOrCreate
+```php
+$post = Post::firstOrCreate(
+[
+'title' => 'text title'
+],
+[
+'title' => 'text title',
+'content' => 'text content',
+...
+]
+);
+```
