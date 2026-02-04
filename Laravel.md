@@ -28,7 +28,7 @@ php artisan make:model Post -m
 ## Read/Retrieve
 ```php
 # найти запись по id
-$posts = Post::find(1);
+$post = Post::find(1);
 $phone = User::find(1)->phone;
 $comment = Post::find(1)->comments()
     ->where('title', 'foo')
@@ -58,4 +58,15 @@ Post::create([
 foreach($posts as $post){
   Post::create($post);
 }
+```
+
+## Update
+```php
+$post = Post::find(1);
+$post->update([
+  'title' => 'title',
+  'content' => 'content',
+  ...
+]);
+
 ```
