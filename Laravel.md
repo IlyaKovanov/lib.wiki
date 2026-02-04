@@ -55,3 +55,18 @@ foreach ($posts as $post) {
 }
 $posts = Post::with('comments')->get();
 ```
+
+## Create
+```php
+# одна запись
+Post::create([
+  'title' => 'title',
+  'content' => 'content',
+  ...
+]);
+
+# много записей
+foreach($posts as $post){
+  Post::create($post);
+}
+```
