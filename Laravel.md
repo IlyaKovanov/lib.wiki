@@ -23,6 +23,7 @@ php artisan make:BlogController
 ## Для Resource контроллера
 ```bash
 php artisan make:controller PostController --api --model=Post
+Route::apiResource('posts', PostController::class);
 ```
 Это создаст контроллер с готовыми методами:
 
