@@ -20,6 +20,22 @@ php artisan migrate:rollback
 ```bash
 php artisan make:BlogController
 ```
+## Для Resource контроллера
+```bash
+php artisan make:controller PostController --api --model=Post
+```
+Это создаст контроллер с готовыми методами:
+
+index() - GET /api/posts
+
+store() - POST /api/posts
+
+show() - GET /api/posts/{post}
+
+update() - PUT/PATCH /api/posts/{post}
+
+destroy() - DELETE /api/posts/{post}
+
 ## Create model with migration
 ```bash
 php artisan make:model Post -m
