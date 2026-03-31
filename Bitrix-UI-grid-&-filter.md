@@ -323,4 +323,202 @@ foreach($res as $row){
 		]
 	];
 }
+```
+## подключение грида в админке
+```php
+<?
+
+// Файл: /bitrix/admin/user_auth.php
+
+use Bitrix\Main\Loader;
+use Bitrix\Main\UI\PageNavigation;
+use Bitrix\Main\Grid\Options as GridOptions;
+use Bitrix\Main\UI\Filter\Options as FilterOptions;
+
+define('ADMIN_SECTION', true); // Имитируем административный раздел
+
+require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_admin_before.php");
+
+global $USER, $APPLICATION;
+
+// --- 1. ПРОВЕРКА ПРАВ ДОСТУПА (только операторы) ---
+$allowedGroups = [14]; 
+if (!array_intersect($allowedGroups, $USER->GetUserGroupArray())) {
+    $APPLICATION->AuthForm("У вас недостаточно прав для просмотра этой страницы.");
+    die();
+}
+
+// --- 2. ОБРАБОТКА АВТОРИЗАЦИИ ПОД ПОКУПАТЕЛЕМ ---
+if (isset($_GET['user_id']) && intval($_GET['user_id']) > 0) {
+    $userId = intval($_GET['user_id']);
+    $targetGroups = CUser::GetUserGroup($userId);
+    
+    // Запрещаем авторизацию под администраторами (группа 1)
+    if (!in_array(1, $targetGroups)) {
+        $USER->Authorize($userId, false);
+        LocalRedirect('/'); // Перенаправляем на главную после входа
+    }
+}
+
+// --- 3. НАСТРОЙКА ГРИДА И ФИЛЬТРА ---
+$gridId = 'user_auth_grid';
+$filterId = 'user_auth_filter';
+
+// --- 4. ОПИСАНИЕ КОЛОНОК ТАБЛИЦЫ (Grid) ---
+$columns = [
+    ['id' => 'ID', 'name' => 'ID', 'sort' => 'ID', 'default' => true],
+    ['id' => 'LOGIN', 'name' => 'Логин', 'sort' => 'LOGIN', 'default' => true],
+    ['id' => 'NAME', 'name' => 'Имя', 'sort' => 'NAME', 'default' => true],
+    ['id' => 'LAST_NAME', 'name' => 'Фамилия', 'sort' => 'LAST_NAME', 'default' => true],
+    ['id' => 'EMAIL', 'name' => 'E-mail', 'sort' => 'EMAIL', 'default' => true],
+    ['id' => 'LAST_LOGIN', 'name' => 'Последний вход', 'sort' => 'LAST_LOGIN', 'default' => true],
+];
+
+// --- 5. ОПИСАНИЕ ПОЛЕЙ ФИЛЬТРА (Filter) ---
+$filterFields = [
+    ['id' => 'ID', 'name' => 'ID', 'type' => 'number', 'default' => true],
+    ['id' => 'LOGIN', 'name' => 'Логин', 'type' => 'string', 'default' => true],
+    ['id' => 'NAME', 'name' => 'Имя', 'type' => 'string', 'default' => true],
+    ['id' => 'LAST_NAME', 'name' => 'Фамилия', 'type' => 'string', 'default' => true],
+    ['id' => 'EMAIL', 'name' => 'E-mail', 'type' => 'string', 'default' => true],
+    ['id' => 'LAST_LOGIN', 'name' => 'Последний вход', 'type' => 'date', 'default' => true],
+];
+
+// --- 6. ПОЛУЧАЕМ ПАРАМЕТРЫ СОРТИРОВКИ, ФИЛЬТРАЦИИ И ПАГИНАЦИИ ---
+$gridOptions = new GridOptions($gridId);
+$sort = $gridOptions->GetSorting(['sort' => ['ID' => 'ASC']]);
+$navParams = $gridOptions->GetNavParams();
+
+$filterOptions = new FilterOptions($filterId);
+$filterData = $filterOptions->getFilter($filterFields);
+
+// --- 7. ФОРМИРУЕМ ФИЛЬТР ДЛЯ CUser::GetList ---
+$arFilter = [
+    "GROUPS_ID" => [6,3,4],           // Только покупатели
+    "!GROUPS_ID" => [1, 14],       // Исключаем админов (1) и операторов (5)
+];
+
+// Применяем фильтры из интерфейса
+if (!empty($filterData['ID'])) {
+    $arFilter["ID"] = intval($filterData['ID']);
+}
+if (!empty($filterData['LOGIN'])) {
+    $arFilter["LOGIN"] = $filterData['LOGIN'];
+}
+if (!empty($filterData['NAME'])) {
+    $arFilter["NAME"] = $filterData['NAME'];
+}
+if (!empty($filterData['LAST_NAME'])) {
+    $arFilter["LAST_NAME"] = $filterData['LAST_NAME'];
+}
+if (!empty($filterData['EMAIL'])) {
+    $arFilter["EMAIL"] = $filterData['EMAIL'];
+}
+if (!empty($filterData['LAST_LOGIN_from'])) {
+    $arFilter["LAST_LOGIN_1"] = $filterData['LAST_LOGIN_from'];
+}
+if (!empty($filterData['LAST_LOGIN_to'])) {
+    $arFilter["LAST_LOGIN_2"] = $filterData['LAST_LOGIN_to'];
+}
+
+// --- 8. ВЫБОРКА ДАННЫХ С ПАГИНАЦИЕЙ ---
+$pageNavigation = new PageNavigation($gridId);
+$pageNavigation->setPageSize($navParams['nPageSize'] ?? 20);
+$pageNavigation->initFromUri();
+
+// Общее количество записей для пагинации
+$rsCount = CUser::GetList([], [], $arFilter, ['SELECT' => ['ID']]);
+$pageNavigation->setRecordCount($rsCount->SelectedRowsCount());
+
+// Выборка с учётом сортировки, фильтра и пагинации
+$sortField = key($sort['sort']);
+$sortOrder = current($sort['sort']);
+$rsUsers = CUser::GetList(
+    $sortField,
+    $sortOrder,
+    $arFilter,
+    [
+        'SELECT' => ['ID', 'LOGIN', 'NAME', 'LAST_NAME', 'EMAIL', 'LAST_LOGIN'],
+        'NAV_PARAMS' => [
+            'nPageSize' => $pageNavigation->getPageSize(),
+            'iNumPage' => $pageNavigation->getCurrentPage(),
+        ],
+    ]
+);
+
+// --- 9. ФОРМИРУЕМ МАССИВ ДЛЯ ВЫВОДА В ГРИД ---
+$rows = [];
+while ($user = $rsUsers->Fetch()) {
+    $rows[] = [
+        'data' => [
+            'ID' => $user['ID'],
+            'LOGIN' => $user['LOGIN'],
+            'NAME' => $user['NAME'] ?: '—',
+            'LAST_NAME' => $user['LAST_NAME'] ?: '—',
+            'EMAIL' => $user['EMAIL'],
+            'LAST_LOGIN' => $user['LAST_LOGIN'] ? FormatDate('d.m.Y H:i:s', MakeTimeStamp($user['LAST_LOGIN'])) : 'Никогда',
+        ],
+        'actions' => [
+            [
+                'text' => 'Авторизоваться под этим пользователем',
+                'onclick' => "if(confirm('Войти под пользователем {$user['LOGIN']}?')) window.location.href = '?user_id={$user['ID']}';",
+                'default' => true,
+            ],
+            [
+                'text' => 'Перейти в карточку пользователя',
+                'href' => "/bitrix/admin/user_edit.php?ID={$user['ID']}",
+            ],
+        ],
+    ];
+}
+
+// --- 10. ПОДКЛЮЧЕНИЕ КОМПОНЕНТОВ ГРИДА И ФИЛЬТРА ---
+
+// Устанавливаем заголовок страницы
+$APPLICATION->SetTitle('Вход под покупателем');
+
+// Подключаем стили админки для корректного отображения
+require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_admin_after.php");
+
+// Выводим фильтр
+$APPLICATION->IncludeComponent(
+    'bitrix:main.ui.filter',
+    '',
+    [
+        'FILTER_ID' => $filterId,
+        'GRID_ID' => $gridId,
+        'FILTER' => $filterFields,
+        'ENABLE_LIVE_SEARCH' => true,
+        'ENABLE_LABEL' => true,
+    ]
+);
+
+// Выводим грид (таблицу)
+$APPLICATION->IncludeComponent(
+    'bitrix:main.ui.grid',
+    '',
+    [
+        'GRID_ID' => $gridId,
+        'COLUMNS' => $columns,
+        'ROWS' => $rows,
+        'NAV_OBJECT' => $pageNavigation,
+        'TOTAL_ROWS_COUNT' => $pageNavigation->getRecordCount(),
+        'AJAX_MODE' => 'Y',
+        'AJAX_OPTION_JUMP' => 'N',
+        'AJAX_OPTION_HISTORY' => 'N',
+        'SHOW_ROW_CHECKBOXES' => false,
+        'SHOW_NAVIGATION_PANEL' => true,
+        'SHOW_PAGINATION' => true,
+        'SHOW_TOTAL_COUNTER' => true,
+        'SHOW_PAGESIZE' => true,
+        'ALLOW_SORT' => true,
+        'ALLOW_COLUMNS_SORT' => true,
+        'ALLOW_COLUMN_RESIZE' => true,
+        'DEFAULT_PAGE_SIZE' => 20,
+        'PAGE_SIZES' => [[ 'NAME' => '10', 'VALUE' => '10' ], [ 'NAME' => '20', 'VALUE' => '20' ], [ 'NAME' => '50', 'VALUE' => '50' ]],
+    ]
+);
+
+require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/epilog_admin.php");
+?>
 ``` 
