@@ -1,4 +1,4 @@
-##В init.php##
+##В init.php
 ```php
 \Bitrix\Main\Loader::includeModule('iblock');
 // В init.php регистрируется свой контроллер для инфоблока с API_CODE = "Blog"
@@ -73,7 +73,7 @@ class BlogRestHelper
     }
 }
 ```
-##в url_riwrite.php##
+##в url_riwrite.php
 ВАЖНО! первой строкой, без этого не работало
 ```php
 0 => array (
