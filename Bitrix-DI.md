@@ -1,3 +1,4 @@
+## источник https://docs.1c-bitrix.ru/pages/framework/service-locator.html
 ## addInstance
 ```php
 use Bitrix\Main\DI\ServiceLocator;
